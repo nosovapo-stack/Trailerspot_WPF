@@ -1,0 +1,57 @@
+﻿<Window x:Class="Kursach.AdminWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Kursach"
+        mc:Ignorable="d"
+        Style="{StaticResource MaterialDesignWindow}"
+        Title="AdminWindow" Height="500" Width="800">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        
+        <StackPanel Grid.Column="0" Margin="10">
+            <Label Margin="0 0 0 20" FontSize="16" FontWeight="Bold">Добавить новый трейлер</Label>
+            <DockPanel>
+                <Label>вставьте обложку(поддерживаемые форматы: jpg)</Label>
+                <Button x:Name="AddPosterButton" Content="..." DockPanel.Dock="Right" Height="15" Width="15" Click="AddPosterButton_Click"/>
+            </DockPanel>
+            <DockPanel >
+                <Label>вставьте трейлер(поддерживаемые форматы: mp4)</Label>
+                <Button x:Name="AddTrailerButton" Content="..." DockPanel.Dock="Right"  Height="15" Width="15" Click="AddTrailerButton_Click"/>
+            </DockPanel>
+            <Label>Введите название</Label>
+            <TextBox x:Name="nameTextBox" Style="{StaticResource MaterialDesignFilledTextBox}"></TextBox>
+            <Label>Введите дату выхода</Label>
+            <TextBox x:Name="dateTextBox" ></TextBox>
+            <Label>выберите режиссера</Label>
+            <ComboBox x:Name="directorComboBox" DisplayMemberPath="Name" Style="{StaticResource MaterialDesignFilledComboBox}"></ComboBox>
+            <Label>выберите категорию</Label>
+            <ComboBox x:Name="categoryComboBox" DisplayMemberPath="Name" Style="{StaticResource MaterialDesignFilledComboBox}"></ComboBox>
+            <Button Click="Button_Click" Margin="20">Добавить фильм</Button>
+        </StackPanel>
+        
+        <StackPanel Grid.Column="1" Margin="10">
+            <Label Margin="0 0 0 20" FontSize="16" FontWeight="Bold">Управление категориями и режиссерами</Label>
+            
+            <GroupBox Header="Добавить категорию" Margin="0,0,0,15">
+                <StackPanel>
+                    <Label>Название категории:</Label>
+                    <TextBox x:Name="newCategoryTextBox" Style="{StaticResource MaterialDesignFilledTextBox}" Margin="0,0,0,10"/>
+                    <Button Click="AddCategoryButton_Click" Width="150">Добавить категорию</Button>
+                </StackPanel>
+            </GroupBox>
+            
+            <GroupBox Header="Добавить режиссера" Margin="0,0,0,15">
+                <StackPanel>
+                    <Label>Имя режиссера:</Label>
+                    <TextBox x:Name="newDirectorTextBox" Style="{StaticResource MaterialDesignFilledTextBox}" Margin="0,0,0,10"/>
+                    <Button Click="AddDirectorButton_Click" Width="150">Добавить режиссера</Button>
+                </StackPanel>
+            </GroupBox>
+        </StackPanel>
+    </Grid>
+</Window>

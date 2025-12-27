@@ -1,0 +1,56 @@
+﻿<Window x:Class="Kursach.FilmViewerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Kursach"
+        mc:Ignorable="d"
+        Style="{StaticResource MaterialDesignWindow}"
+        Title="FilmViewerWindow" Height="1000" Width="1250">
+    <Window.Resources>
+        <local:ByteArrayToImageConverter x:Key="ByteArrayToImageConverter"/>
+    </Window.Resources>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="260"/>
+            <ColumnDefinition Width="10"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Левая панель: постер и данные -->
+        <StackPanel Grid.Column="0">
+            <Border BorderBrush="Gray" BorderThickness="1" Margin="0,0,0,10" Width="240" Height="360">
+                <Image x:Name="PosterImage" Stretch="Uniform" Source="{Binding PosterBlob, Converter={StaticResource ByteArrayToImageConverter}}" />
+            </Border>
+
+            <TextBlock x:Name="TitleText" TextWrapping="Wrap" FontSize="16" FontWeight="Bold" Margin="0,0,0,6"/>
+            <TextBlock x:Name="ReleaseDateText"  Margin="0,0,0,6"/>
+            <TextBlock x:Name="AverageRatingText" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,10" Foreground="Orange"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,6,0,0">
+                <Button x:Name="PlayButton" Content="Play" Width="70" Click="PlayButton_Click" Margin="0,0,8,0"/>
+                <Button x:Name="PauseButton" Content="Pause" Width="70" Click="PauseButton_Click" Margin="0,0,8,0"/>
+                <Button x:Name="StopButton" Content="Stop" Width="70" Click="StopButton_Click"/>
+            </StackPanel>
+            <Button x:Name="AddReviewButton" Content="Написать отзыв" Width="240" Click="AddReviewButton_Click" Margin="0,10,0,0"/>
+            <Button Margin="8" Click="Button_Click">Посмотреть отзывы</Button>
+            <TextBlock x:Name="StatusText" Margin="0,10,0,0" Foreground="DarkSlateGray"/>
+        </StackPanel>
+
+        
+        <GridSplitter Grid.Column="1" Width="6" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="{StaticResource MaterialDesignDarkSeparatorBackground}"/>
+
+        
+        <Grid Grid.Column="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <Border BorderBrush="Black" BorderThickness="1" Margin="0,0,0,8">
+                <MediaElement x:Name="TrailerPlayer" LoadedBehavior="Manual" UnloadedBehavior="Stop" Stretch="Uniform" MediaOpened="TrailerPlayer_MediaOpened" MediaFailed="TrailerPlayer_MediaFailed"/>
+            </Border>
+
+            <Slider x:Name="PositionSlider" Grid.Row="1" Minimum="0" Maximum="1" Value="0" Margin="0,4,0,0" PreviewMouseUp="PositionSlider_PreviewMouseUp"/>
+        </Grid>
+    </Grid>
+</Window>

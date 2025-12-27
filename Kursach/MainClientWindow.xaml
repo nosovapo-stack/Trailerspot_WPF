@@ -1,0 +1,61 @@
+﻿<Window x:Class="Kursach.MainClientWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Kursach"
+        mc:Ignorable="d"
+        
+        Style="{StaticResource MaterialDesignWindow}"
+        Title="Список трейлеров" Height="450" Width="800">
+        <Window.Resources>
+        <local:ByteArrayToImageConverter x:Key="ByteArrayToImageConverter"/>
+        </Window.Resources>
+    <Grid>
+        <DockPanel VerticalAlignment="Top" Background="{StaticResource MaterialDesignDarkSeparatorBackground}" Height="40">
+            <Image Source="/logo.png" Height="40" Width="70" Margin="10 0 0 0" DockPanel.Dock="Left"/>
+            <TextBlock HorizontalAlignment="Center" FontSize="27" FontWeight="Heavy">Новинки</TextBlock>
+            <Button x:Name="ProfileButton" Content="Профиль" Click="ProfileButton_Click" 
+                    DockPanel.Dock="Right" Margin="0,0,10,0" Width="100"/>
+        </DockPanel>
+        <ScrollViewer Margin="0 40 0 0">
+            <ItemsControl ItemsSource="{Binding Films}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <GroupBox Header="{Binding Title}" Margin="8">
+                            <DockPanel>
+                                <Image Width="150" Height="200" Margin="8"
+                     Source="{Binding PosterBlob, Converter={StaticResource ByteArrayToImageConverter}}"
+                     DockPanel.Dock="Left"/>
+                                <StackPanel Margin="8">
+                                    <TextBlock Text="{Binding ReleaseDate}" />
+                                    <TextBlock Text="{Binding Category.Name}" />
+                                    <TextBlock Text="{Binding Director.Name}" />
+                                    <TextBlock FontSize="14" FontWeight="SemiBold" Foreground="Orange" Margin="0,5,0,5">
+                                        <TextBlock.Text>
+                                            <MultiBinding StringFormat="Средняя оценка: {0:F1}/10">
+                                                <Binding Path="AverageRating"/>
+                                            </MultiBinding>
+                                        </TextBlock.Text>
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding AverageRating}" Value="{x:Null}">
+                                                        <Setter Property="Text" Value="Оценок пока нет"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                    <Button Content="Открыть трейлер" Click="Button_Click" Width="150" Margin="6"
+                        Tag="{Binding}" />
+                                    
+                                </StackPanel>
+                            </DockPanel>
+                        </GroupBox>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            </ScrollViewer>
+    </Grid>
+</Window>
